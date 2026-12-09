@@ -1,8 +1,8 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "v0 viết lại hàm chia batch nhưng không từ chối input rỗng hoặc size không dương, dù issue của cả 3 bài dev chunk yêu cầu rõ; prompt v0 không nhắc kiểm tra điều kiện này nên ca biên edge_empty trượt dù test công khai qua.",
+  "lesson": "Raise ValueError for empty input and for a nonpositive batch size before slicing. Keep the final partial batch.",
+  "evidence_task_ids": ["dev-chunk-50ce085b3a", "dev-chunk-5a0b7d48d0", "dev-chunk-f227677edf"],
+  "predicted_delta_pp": 7.5,
+  "predicted_token_change_pct": 6
 }
