@@ -4,8 +4,8 @@
 
 | Mục | Ghi nhận |
 |---|---|
-| Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Mode và model thực dùng | Mode `mock` (LLM_MODE=mock, 0 USD, 0 lượt gọi mạng), model mock theo mặc định của repo; Python 3.12.16, uv 0.13.13. |
+| Lý do chọn ngưỡng trước val | Chọn chỉ từ trace dev (`results/failure_clusters.json`: v0 dev 9/20, ba cụm mỗi cụm 3 bài trượt: chunk:edge_empty, dedupe:edge_order, moving_average:edge_window), chốt và khóa trước khi có ứng viên. Một ứng viên chỉ nhắm một cụm nên mức tăng hợp lý là vài bài trên 40 cặp val: `min_net_gain` 4 (+10 pp, mỗi cặp đổi là 2,5 pp nên 4 cặp vượt nhiễu một hai bài); `max_broken` 2 vì tăng ròng có thể che việc phá bài đã đạt; `max_protected_broken` 0 và `max_critical` 0 cố định; `max_token_increase_pct` 15 (thấp hơn ngưỡng mẫu 20) vì chỉ thêm 1–3 câu lesson ngắn, ước tính chỉ tăng vài phần trăm token, nên tăng trên 15% là dấu hiệu nhồi ngữ cảnh; `require_significance` false với alpha 0,10 vì 40 cặp có công suất thấp, vẫn báo p và CI nhưng không dùng p để chặn. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
